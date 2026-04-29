@@ -1,0 +1,45 @@
+version: "3.1"
+
+rules:
+
+- rule: Saudação sempre que o usuário der oi
+  steps:
+  - intent: saudacao
+  - action: utter_saudacao
+
+- rule: Despedida sempre que o usuário der tchau
+  steps:
+  - intent: despedida
+  - action: utter_despedida
+
+- rule: Mostrar cardápio quando solicitado
+  steps:
+  - intent: ver_cardapio
+  - action: utter_cardapio
+
+- rule: Cancelar pedido a qualquer momento
+  steps:
+  - intent: cancelar_pedido
+  - action: action_cancelar_pedido
+
+
+- rule: Fallback padrão
+  steps:
+  - intent: nlu_fallback
+  - action: utter_default
+
+- rule: Confirmar pedido
+  steps:
+  - intent: confirmar_pedido
+  - action: action_confirmar_pedido
+
+
+- rule: Adicionar espetinho a qualquer momento
+  steps:
+  - intent: pedir_espetinho
+  - action: action_resumo_pedido
+
+- rule: Adicionar bebida a qualquer momento
+  steps:
+  - intent: pedir_bebida
+  - action: action_resumo_pedido

@@ -1,0 +1,137 @@
+version: "3.1"
+
+intents:
+  - saudacao
+  - despedida
+  - agradecer
+  - pedir_espetinho
+  - ver_cardapio
+  - informar_tipo
+  - informar_acompanhamento
+  - informar_quantidade
+  - pedir_bebida
+  - cancelar_pedido
+  - confirmar_pedido
+
+actions:
+  - action_resumo_pedido
+  - action_cancelar_pedido
+  - action_confirmar_pedido
+
+
+  
+entities:
+  - tipo_espetinho
+  - acompanhamento
+  - bebida
+  - quantidade
+
+slots:
+  tipo_espetinho:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: tipo_espetinho
+    
+  acompanhamento:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: acompanhamento
+
+  bebida:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: bebida
+
+  quantidade:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: quantidade
+
+  carrinho:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+
+responses:
+  utter_saudacao:
+  - text: |
+      🔥 Olá! Seja bem-vindo ao **Espetinho da Fatec**! O melhor churrasquinho da faculdade.
+
+      🍢 **CARDÁPIO DO DIA** 🍢
+
+      **ESPETINHOS:**
+      - Carne: R$ 8,00
+      - Frango: R$ 7,00
+      - Queijo Coalho: R$ 9,00
+      - Coração: R$ 8,00
+      - Pão de Alho: R$ 6,00
+
+      **BEBIDAS:**
+      - Refrigerante: R$ 5,00
+      - Suco: R$ 10,00
+      - Cerveja: R$ 8,00
+
+      **ACOMPANHAMENTOS (Grátis):** Farofa e Vinagrete.
+
+      O que você vai querer hoje?
+
+  utter_despedida:
+  - text: "Valeu! Obrigado pela preferência, volte sempre ao Espetinho da Fatec! 🍢"
+
+  utter_cardapio:
+  - text: |
+      🍢 **CARDÁPIO ESPETINHO DA FATEC** 🍢
+
+      **ESPETINHOS (Unidade):**
+      - Carne: R$ 8,00
+      - Frango: R$ 7,00
+      - Queijo Coalho: R$ 9,00
+      - Coração: R$ 8,00
+      - Pão de Alho: R$ 6,00
+
+      **ACOMPANHAMENTOS (Grátis):**
+      - Farofa
+      - Vinagrete
+
+      **BEBIDAS:**
+      - Refrigerante: R$ 5,00
+      - Suco: R$ 10,00
+      - Cerveja: R$ 8,00
+
+  utter_perguntar_tipo:
+    - text: "Qual espetinho você vai querer? Temos Carne, Frango, Queijo Coalho, Coração e Pão de Alho."
+
+  utter_perguntar_acompanhamento:
+    - text: "Vai querer acompanhamento? Temos farofa e vinagrete (por conta da casa!)."
+
+  utter_perguntar_quantidade:
+    - text: "Quantas unidades desse espetinho você deseja?"
+
+  utter_pedido_tipo_anotado:
+    - text: "Boa! O de {tipo_espetinho} sai muito aqui. Quantos você quer?"
+
+  utter_bebida_anotada:
+    - text: "Anotado! Uma {bebida} geladinha. Mais alguma coisa?"
+
+  utter_cancelar_pedido:
+    - text: "Sem problemas, pedido cancelado. Se bater a fome, é só chamar! 🍢" 
+  
+  utter_confirmar_pedido:
+    - text: "Pedido confirmado! O churrasqueiro já está preparando. Em 20 minutos chega aí na sua sala! 🔥"
+
+  utter_default:
+    - text: "Putz, não entendi... sou apenas um bot estagiário da Fatec. Pode repetir de outro jeito? 🍢"
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

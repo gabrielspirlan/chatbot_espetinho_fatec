@@ -1,0 +1,33 @@
+version: "3.1"
+
+stories:
+
+- story: fluxo de pedido completo
+  steps:
+  - intent: saudacao
+  - action: utter_saudacao
+  - intent: pedir_espetinho
+  - action: action_resumo_pedido
+  - intent: informar_tipo
+  - action: action_resumo_pedido
+  - intent: informar_quantidade
+  - action: action_resumo_pedido
+  - intent: confirmar_pedido
+  - action: action_confirmar_pedido
+
+
+- story: pedido com entidades direto
+  steps:
+  - intent: pedir_espetinho
+    entities:
+      - tipo_espetinho: carne
+  - action: action_resumo_pedido
+  - intent: informar_quantidade
+  - action: action_resumo_pedido
+
+- story: cancelar durante o pedido
+  steps:
+  - intent: pedir_espetinho
+  - action: action_resumo_pedido
+  - intent: cancelar_pedido
+  - action: action_cancelar_pedido

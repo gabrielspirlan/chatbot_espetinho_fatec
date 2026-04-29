@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espetinho da Fatec - Chatbot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div id="chat-container">
+        <header>
+            <h2>🔥 Espetinho da Fatec</h2>
+            <p>O melhor da faculdade!</p>
+        </header>
+
+        <div id="messages"></div>
+
+        <div id="input-area">
+            <input id="msg" type="text" placeholder="Peça seu espetinho aqui..." autocomplete="off" />
+            <button onclick="enviar()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        const RASA = "http://127.0.0.1:5005/webhooks/rest/webhook";
+
+        const box = document.getElementById("messages");
+        const inp = document.getElementById("msg");
+
+        function mostrar(texto, quem) {
+            const div = document.createElement("div");
+            div.className = `message ${quem}`;
+
+            // Suporte para markdown simples (negrito)
+            const formatado = texto.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            div.innerHTML = formatado;
+
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function enviar() {
+            const texto = inp.value.trim();
+            if (!texto) return;
+
+            mostrar(texto, "user");
+            inp.value = "";
+
+            try {
+                const res = await fetch(RASA, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ sender: "usuario_fatec", message: texto })
+                });
+
+                const data = await res.json();
+
+                if (data.length === 0) {
+                    mostrar("Hmm, não entendi. Pode repetir?", "bot");
+                } else {
+                    data.forEach(r => {
+                        if (r.text) mostrar(r.text, "bot");
+                    });
+                }
+
+            } catch (error) {
+                console.error("Erro na conexão com o Rasa:", error);
+                mostrar("🚨 Ops! O servidor de espetinhos está offline. Tente novamente mais tarde.", "bot");
+            }
+
+        }
+
+        inp.addEventListener("keydown", e => {
+            if (e.key === "Enter") enviar();
+        });
+
+        window.onload = () => {
+            setTimeout(() => {
+                mostrar("Olá! Sou o assistente do **Espetinho da Fatec** 🍖. Mande uma mensagem para fazer o seu pedido.", "bot");
+            }, 500);
+        };
+    </script>
+</body>
+
+</html>

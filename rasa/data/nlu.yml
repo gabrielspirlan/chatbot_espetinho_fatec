@@ -1,0 +1,122 @@
+version: "3.1"
+
+nlu:
+- intent: saudacao
+  examples: |
+    - oi
+    - olá
+    - bom dia
+    - boa tarde
+    - boa noite
+    - salve
+    - opa
+    - eae
+    - fala mestre
+    - tudo bem?
+    - tudo bem
+    - como vai?
+    - tudo certo?
+    - beleza?
+
+
+- intent: despedida
+  examples: |
+    - tchau
+    - adeus
+    - falou
+    - até logo
+    - valeu falou
+    - fui
+
+- intent: agradecer
+  examples: |
+    - muito obrigado
+    - valeu
+    - brigadão
+    - obrigado
+
+- intent: ver_cardapio
+  examples: |
+    - o que tem pra comer?
+    - mostra o cardápio
+    - quais os espetinhos?
+    - tem o que hoje?
+    - me manda o menu
+    - opções de espetinho
+
+- intent: pedir_espetinho
+  examples: |
+    - quero um espetinho de [carne](tipo_espetinho)
+    - me vê um de [frango](tipo_espetinho)
+    - quero [3](quantidade) de [queijo coalho](tipo_espetinho)
+    - vou querer espetinho
+    - faz um pedido aí
+    - quero comer um churrasquinho
+    - me vê [um de cada](quantidade)
+    - quero um de [carne](tipo_espetinho) e um de [frango](tipo_espetinho)
+    - adiciona um de [coração](tipo_espetinho)
+
+- intent: informar_tipo
+  examples: |
+    - de [carne](tipo_espetinho)
+    - quero [frango](tipo_espetinho)
+    - manda de [coração](tipo_espetinho)
+    - [pão de alho](tipo_espetinho)
+
+- intent: informar_acompanhamento
+  examples: |
+    - com [farofa](acompanhamento)
+    - põe [vinagrete](acompanhamento)
+    - quero os dois
+    - com tudo
+    - sem nada
+
+- intent: informar_quantidade
+  examples: |
+    - quero [duas](quantidade)
+    - manda [5](quantidade)
+    - só [um](quantidade)
+    - [10](quantidade) unidades
+    - me vê [três](quantidade)
+    - traz [dois](quantidade)
+    - bota [quatro](quantidade)
+    - [um](quantidade) só
+
+- lookup: quantidade
+  examples: |
+    - um
+    - uma
+    - dois
+    - duas
+    - três
+    - quatro
+    - cinco
+    - seis
+    - sete
+    - oito
+    - nove
+    - dez
+
+- intent: pedir_bebida
+  examples: |
+    - me vê um [refrigerante](bebida)
+    - quero uma [cerveja](bebida)
+    - adiciona um [suco](bebida)
+    - quero um [refrigerante](bebida) também
+    - bota uma [cerveja](bebida) aí
+    - vou querer um [suco](bebida)
+
+- intent: confirmar_pedido
+  examples: |
+    - pode confirmar
+    - fechou
+    - é isso
+    - manda brasa
+    - pode fechar o pedido
+
+- intent: cancelar_pedido
+  examples: |
+    - cancela aí
+    - mudei de ideia
+    - não quero mais
+    - para tudo
